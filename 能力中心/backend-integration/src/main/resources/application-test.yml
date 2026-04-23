@@ -1,0 +1,360 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: annotation-platform
+  
+  datasource:
+      url: jdbc:mysql://mysql.annotation-platform.svc.cluster.local:3306/annotationplatform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      username: root
+      password: annotation-platform-mysql-admin.bytecp.com
+  data:
+    redis:
+      host: redis.annotation-platform.svc.cluster.local
+      port: 6379
+      password: annotation-platform-redis-admin.bytecp.com
+      database: 8
+      timeout: 3000ms 
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+      encoding: UTF-8
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    #log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: assign_id
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:mapper/**/*.xml
+
+logging:
+  level:
+    com.bytefactory.annotation.platform: DEBUG
+    org.springframework: INFO
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'
+
+
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: swagger-ui.html
+
+knife4j:
+  enable: true
+  openapi:
+    title: 标注平台API
+    description: 标注平台接口文档
+    version: 1.0.0
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - com.bytefactory.annotation.platform.**.controller
+
+bytefactory:
+  minio:
+    endpoint: https://bay-minio-api.bytecp.com/  # MinIO服务地址
+    access-key: admin                           # 访问密钥ID
+    secret-key: QNfyfEhe0LfTV7Tc               # 访问密钥Secret
+    bucket: annotation-platform                # 存储桶名称
+    file-access-domain: http://localhost:8080  # 文件访问域名
+jwt:
+  secret: bytefactory-annotation-platform-jwt-secret-key-2024
+  access-token-expiration: 86400000
+  refresh-token-expiration: 604800000
+
+
+organization:
+  # 全局开关：是否启用机构机制
+  enable: false
+  
+  # 机构字段名
+  column: org_id
+  
+  # 禁用机构机制的表列表
+  disable-table:
+    - sys_user
+    - organization
+    - permission
+    - role
+    - user_role_rel
+    - role_permission_rel
+    - system_config
+    - invitation_record
+  
+  # 排除的请求路径
+  exclude-paths:
+    - /api/user/login
+    - /api/user/register
+    - /swagger-ui/**
+    - /v3/api-docs/**
+    - /actuator/**
+
+
+annotation-platform:
+  permission:
+    # 权限校验开关：true-开启，false-关闭
+    enabled: false
+    # API权限规则配置：key为权限编码，value为该权限允许访问的API路径列表
+    api-rules:
+      # 系统管理员权限 - 允许访问所有接口
+      SYSTEM_ADMIN:
+        - "/**"
+      # 用户管理权限
+      USER_MANAGE:
+        - "/api-backend_layout/users/**"
+        - "/api-backend_layout/roles/**"
+      # 组织管理权限
+      ORG_MANAGE:
+        - "/api-backend_layout/organizations/**"
+      # 团队管理权限
+      TEAM_MANAGE:
+        - "/api-backend_layout/teams/**"
+      # 系统配置权限
+      SYSTEM_CONFIG:
+        - "/api-backend_layout/system-config/**"
+      # 仪表盘查看权限
+      DASHBOARD_VIEW:
+        - "/api-backend_layout/dashboard/**"
+      # 文件管理权限
+      FILE_MANAGE:
+        - "/api/file/**"
+        - "/api/uploadFile"
+        - "/api/getFile/**"
+        - "/api/fileInfo"
+        - "/api/deleteFile"
+
+      # ====================== 组织管理模块 ======================
+      ORGANIZATION_MGMT:
+        - "/api/organization/mgmt/**"
+      organizational:
+        - "/api/organization/list/**"
+      orgUpdate:
+        - "/api/organization/update/**"
+      orgAdd:
+        - "/api/organization/add/**"
+      orgStatus:
+        - "/api/organization/status/**"
+      orgDelete:
+        - "/api/organization/delete/**"
+
+      # ====================== 用户管理模块 ======================
+      userList:
+        - "/api/user/list/**"
+      userUpdate:
+        - "/api/user/update/**"
+      userDelete:
+        - "/api/user/delete/**"
+      userStatus:
+        - "/api/user/status/**"
+      userImport:
+        - "/api/user/import/**"
+      userAdd:
+        - "/api/user/add/**"
+
+      # ====================== 系统管理模块 ======================
+      SYSTEM_MGMT:
+        - "/api/system/mgmt/**"
+      roleList:
+        - "/api/role/list/**"
+      roleUpdate:
+        - "/api/role/update/**"
+      roleDelete:
+        - "/api/role/delete/**"
+      roleStatus:
+        - "/api/role/status/**"
+      roleAdd:
+        - "/api/role/add/**"
+
+      # ====================== 标注任务模块 ======================
+      markTask:
+        - "/api/mark/task/**"
+      markTaskAdd:
+        - "/api/mark/task/add/**"
+      markTaskCenter:
+        - "/api/mark/task/center/**"
+      markTaskCopy:
+        - "/api/mark/task/copy/**"
+      markTaskUpdate:
+        - "/api/mark/task/update/**"
+      taskExport:
+        - "/api/task/export/**"
+      taskPause:
+        - "/api/task/pause/**"
+      taskFinish:
+        - "/api/task/finish/**"
+      taskClear:
+        - "/api/task/clear/**"
+      taskDelete:
+        - "/api/task/delete/**"
+      markTaskOverallProgress:
+        - "/api/mark/task/overall/progress/**"
+      markTaskConfigInfo:
+        - "/api/mark/task/config/info/**"
+      markTaskTeam:
+        - "/api/mark/task/team/**"
+      markTaskData:
+        - "/api/mark/task/data/**"
+
+      # ====================== 流程管理模块 ======================
+      processList:
+        - "/api/process/list/**"
+      processAdd:
+        - "/api/process/add/**"
+      processUpdate:
+        - "/api/process/update/**"
+      processCopy:
+        - "/api/process/copy/**"
+      processDelete:
+        - "/api/process/delete/**"
+      processRecord:
+        - "/api/process/record/**"
+      processLog:
+        - "/api/process/log/**"
+      processStop:
+        - "/api/process/stop/**"
+      processDetail:
+        - "/api/process/detail/**"
+
+      # ====================== 首页模块 ======================
+      home:
+        - "/api/home/**"
+
+      # ====================== 团队管理模块 ======================
+      teamList:
+        - "/api/team/list/**"
+      teamAdd:
+        - "/api/team/add/**"
+      teamDetail:
+        - "/api/team/detail/**"
+      teamUpdate:
+        - "/api/team/update/**"
+      teamStatus:
+        - "/api/team/status/**"
+      teamDelete:
+        - "/api/team/delete/**"
+      teamMemberAdd:
+        - "/api/team/member/add/**"
+      teamMemberImport:
+        - "/api/team/member/import/**"
+      teamMemberUpdate:
+        - "/api/team/member/update/**"
+      teamMemberStatus:
+        - "/api/team/member/status/**"
+      teamMemberDelete:
+        - "/api/team/member/delete/**"
+
+      # ====================== 工具管理模块 ======================
+      toolList:
+        - "/api/tool/list/**"
+      toolAdd:
+        - "/api/tool/add/**"
+      toolView:
+        - "/api/tool/view/**"
+      toolUpdate:
+        - "/api/tool/update/**"
+      toolDelete:
+        - "/api/tool/delete/**"
+
+      # ====================== 项目管理模块 ======================
+      projectList:
+        - "/api/project/list/**"
+      projectAdd:
+        - "/api/project/add/**"
+      projectView:
+        - "/api/project/view/**"
+      projectUpdate:
+        - "/api/project/update/**"
+      projectDelete:
+        - "/api/project/delete/**"
+
+      # ====================== 接口/系统设置模块 ======================
+      interfaceSettings:
+        - "/api/interface/settings/**"
+      themeSettings:
+        - "/api/theme/settings/**"
+      imageCopyright:
+        - "/api/image/copyright/**"
+      systemLanguage:
+        - "/api/system/language/**"
+
+      # ====================== 数据中心模块 ======================
+      DATA_CENTER:
+        - "/api/data/center/**"
+      dataManage:
+        - "/api/data/manage/**"
+      datasetUpload:
+        - "/api/dataset/upload/**"
+      datasetBasic:
+        - "/api/dataset/basic/**"
+      datasetTag:
+        - "/api/dataset/tag/**"
+      datasetDelete:
+        - "/api/dataset/delete/**"
+      datasetDownload:
+        - "/api/dataset/download/**"
+      progressView:
+        - "/api/progress/view/**"
+      dataProgressLog:
+        - "/api/data/progress/log/**"
+      dataProgressOutput:
+        - "/api/data/progress/output/**"
+
+      # ====================== 能力中心模块 ======================
+      CAPABILITY_CENTER:
+        - "/api/capability/center/**"
+      modelManage:
+        - "/api/model/manage/**"
+      modelAdd:
+        - "/api/model/add/**"
+      modelUpdate:
+        - "/api/model/update/**"
+      modelDelete:
+        - "/api/model/delete/**"
+      modelEnable:
+        - "/api/model/enable/**"
+      capabilityManage:
+        - "/api/capability/manage/**"
+      capabilityAdd:
+        - "/api/capability/add/**"
+      capabilityUpdate:
+        - "/api/capability/update/**"
+      capabilityDelete:
+        - "/api/capability/delete/**"
+      capabilityPublish:
+        - "/api/capability/publish/**"
+      capabilityRun:
+        - "/api/capability/run/**"
+      capabilityDetail:
+        - "/api/capability/detail/**"
+      capabilityVersion:
+        - "/api/capability/version/**"
+
+      # ====================== 知识库模块 ======================
+      LIBRARY_MGMT:
+        - "/api/library/mgmt/**"
+      answerLibrary:
+        - "/api/answer/library/**"
+      answerAdd:
+        - "/api/answer/add/**"
+      answerUpdate:
+        - "/api/answer/update/**"
+      answerDelete:
+        - "/api/answer/delete/**"

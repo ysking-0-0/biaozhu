@@ -1,0 +1,234 @@
+
+{
+  "route": {
+    "capabilityManage": "能力管理",
+    "capabilityCreate": "新建能力",
+    "capabilityEdit": "编辑能力",
+    "capabilityRun": "运行能力",
+    "capabilityVersionList": "版本列表",
+    "capabilityVersionCreate": "新建版本",
+    "capabilityVersionEdit": "编辑版本",
+    "processRecord": "处理记录"
+  },
+  "capability": {
+    "list": {
+      "title": "能力列表",
+      "subtitle": "借助AI智能辅助工具，颠覆传统标注方法，提高标注效率和质量。",
+      "tabAll": "全部",
+      "tabPending": "待发布",
+      "tabEnabled": "启用中",
+      "tabDisabled": "禁用中",
+      "searchPlaceholder": "能力名称",
+      "createBtn": "新建",
+      "colName": "能力名称",
+      "colCreator": "创建人",
+      "colTemplateType": "模板类型",
+      "colDefaultVersion": "默认版本",
+      "colStatus": "状态",
+      "colTaskCount": "任务数",
+      "colAction": "操作",
+      "actionRun": "运行",
+      "actionPublish": "发布",
+      "actionViewVersion": "查看版本",
+      "actionDetail": "详情",
+      "actionEdit": "编辑",
+      "actionDisable": "禁用",
+      "actionEnable": "启用",
+      "actionDelete": "删除",
+      "runningCount": "执行中: {count}",
+      "queueCount": "排队中: {count}",
+      "defaultVersion": "默认: {alias}",
+      "versionCount": "版本数量: {count}"
+    },
+    "status": {
+      "pending": "待发布",
+      "enabled": "启用中",
+      "disabled": "禁用中"
+    },
+    "form": {
+      "name": "能力名称",
+      "namePlaceholder": "请输入能力名称",
+      "inputDatasetType": "输入数据集类型",
+      "inputDatasetTypeTip": "能力运行时，需要给能力输入一个数据集，在该处需要定义能力支持的数据集类型，每一个能力只能有一个输入数据集类型。",
+      "outputDatasetType": "输出数据集类型",
+      "outputDatasetTypeTip": "能力运行后，会输出一个新的数据集，在该处需要定义能力支持的输出数据集类型，一个能力只能输出一个数据集类型。",
+      "templateType": "模板类型",
+      "templateTypeTip": "如果需要在标注页面回显处理后的预识别结果，请选择模板进行关联；如果不需要，请选择无。",
+      "tag": "标签",
+      "tagTip": "通过添加标签，可以对能力进行简单分类，在能力列表支持按照分类查询。",
+      "addTag": "+ 添加标签",
+      "description": "简述",
+      "descriptionPlaceholder": "请输入简述",
+      "saveBtn": "保存",
+      "saveAndCreateVersion": "保存并新建版本",
+      "resetBtn": "重置",
+      "selectPlaceholder": "请选择",
+      "none": "无"
+    },
+    "publish": {
+      "noVersionTitle": "注意",
+      "noVersionContent": "当前能力没有启用中的版本，请新建和启用版本后，再发布该能力!",
+      "confirmBtn": "确定",
+      "createVersionBtn": "新建版本",
+      "successMsg": "发布成功"
+    },
+    "disable": {
+      "title": "注意",
+      "content": "禁用后，将无法运行该能力，是否继续?",
+      "cancelBtn": "取消",
+      "confirmBtn": "确定"
+    },
+    "enable": {
+      "title": "注意",
+      "content": "启用前，请确定该能力是可用的？",
+      "cancelBtn": "取消",
+      "confirmBtn": "确定"
+    },
+    "delete": {
+      "title": "是否删除 \"{name}\" ?",
+      "content": "此操作将永久删除该能力，是否继续?",
+      "cancelBtn": "取消",
+      "confirmBtn": "确定"
+    }
+  },
+  "version": {
+    "list": {
+      "title": "版本列表",
+      "searchPlaceholder": "版本别名",
+      "createBtn": "新建",
+      "colVersionNo": "版本号",
+      "colVersionAlias": "版本别名",
+      "colIsDefault": "默认版本",
+      "colCreator": "创建人",
+      "colCreatedTime": "创建时间",
+      "colStatus": "状态",
+      "colAction": "操作",
+      "actionEdit": "编辑",
+      "actionDetail": "详情",
+      "actionSetDefault": "设为默认版本",
+      "actionDisable": "禁用",
+      "actionEnable": "启用",
+      "actionDelete": "删除"
+    },
+    "status": {
+      "enabled": "启用",
+      "disabled": "禁用"
+    },
+    "isDefault": {
+      "yes": "是",
+      "no": "否"
+    },
+    "form": {
+      "versionNo": "版本号",
+      "versionNoTip": "系统默认生成，无需修改",
+      "versionAlias": "版本别名",
+      "versionAliasPlaceholder": "请输入版本别名",
+      "modelConfigType": "模型配置地址类型",
+      "imageAddress": "镜像地址",
+      "imageAddressPlaceholder": "请输入模型容器镜像的远程地址",
+      "modelSelect": "模型选择",
+      "labelMappingType": "标签映射方式",
+      "noMapping": "不映射",
+      "modelLabel": "模型标签",
+      "modelLabelTip": "使用模板中配置的标签进行映射处理",
+      "prompt": "prompt",
+      "promptTip": "使用自定义prompt进行标签映射",
+      "runParams": "运行参数",
+      "runParamsTip": "运行时需要填写的参数，可根据实际情况进行配置",
+      "paramOrder": "序号",
+      "paramZhName": "中文名称",
+      "paramEnName": "英文名称",
+      "paramHelpTip": "帮助提示",
+      "paramRequired": "必填",
+      "paramType": "类型",
+      "paramDataType": "数据类型",
+      "paramAction": "操作",
+      "paramTypeRadio": "单选",
+      "paramTypeCheckbox": "多选",
+      "paramTypeInput": "输入",
+      "dataTypeNumber": "数字",
+      "dataTypeDate": "日期",
+      "dataTypeString": "字符",
+      "addParam": "+ 新增运行参数",
+      "addSubParam": "新增",
+      "deleteParam": "删除",
+      "needGpu": "是否需要GPU",
+      "needGpuYes": "需要",
+      "needGpuYesTip": "当需要使用到GPU时，请选择该项。",
+      "needGpuNo": "不需要",
+      "needGpuNoTip": "当不需要使用到GPU时，请选择该项。",
+      "resourceRequirement": "资源要求",
+      "resourceTip": "填写当前版本满足运行时的最小资源要求",
+      "cpuCores": "CPU核数",
+      "cpuUnit": "核",
+      "gpuMemory": "GPU显存",
+      "gpuUnit": "GB",
+      "ramMemory": "运行内存",
+      "ramUnit": "GB",
+      "createBtn": "创建",
+      "saveBtn": "保存",
+      "resetBtn": "重置"
+    },
+    "setDefault": {
+      "title": "设为默认版本确认",
+      "content": "设置当前为默认版本后，已有默认版本将被取消，是否继续?",
+      "disabledTip": "禁用中的版本不支持设置为默认版本！",
+      "cancelBtn": "取消",
+      "confirmBtn": "确定"
+    },
+    "disable": {
+      "title": "是否禁用版本 \"{alias}\" ?",
+      "content": "禁用后，将无法使用该版本，是否继续?",
+      "cancelBtn": "取消",
+      "confirmBtn": "确定"
+    },
+    "enable": {
+      "title": "是否启用版本 \"{alias}\" ?",
+      "content": "是否启用当前版本?",
+      "cancelBtn": "取消",
+      "confirmBtn": "确定"
+    },
+    "delete": {
+      "title": "是否删除 \"{alias}\" ?",
+      "content": "删除后将无法使用该版本，是否继续?",
+      "cancelBtn": "取消",
+      "confirmBtn": "确定"
+    }
+  },
+  "run": {
+    "title": "运行",
+    "capabilityName": "名称",
+    "selectVersion": "选择版本",
+    "inputDataset": "输入数据集",
+    "selectDataset": "选择",
+    "inputDatasetPlaceholder": "请选择数据集",
+    "outputDataset": "输出数据集",
+    "outputDatasetPlaceholder": "请填写输出数据集的名称",
+    "paramSettings": "参数设置",
+    "runBtn": "运行",
+    "successMsg": "运行任务已创建"
+  },
+  "datasetSelect": {
+    "title": "选择数据集",
+    "tip": "数据集状态为上传中、处理中、入库中、处理失败、入库失败的数据集无法进行选择",
+    "searchPlaceholder": "数据集名称",
+    "sortDesc": "创建日期（倒序）",
+    "sortAsc": "创建日期（正序）",
+    "createBtn": "新建",
+    "confirmBtn": "确认",
+    "cancelBtn": "取消"
+  },
+  "common": {
+    "total": "共 {total} 条",
+    "totalPages": "共 {pages} 页",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "firstPage": "首页",
+    "lastPage": "尾页",
+    "jumpTo": "跳转到",
+    "page": "页",
+    "confirm": "确定",
+    "pageSize": "每页",
+    "pageSizeUnit": "条"
+  }
+}

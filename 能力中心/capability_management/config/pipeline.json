@@ -1,0 +1,123 @@
+{
+    "name": "标注初始流水线流水线",
+    "descrption": "标注初始流水线流水线",
+    "author": "liuhao@bytebroad.com",
+    "process": [
+        {
+            "name": "1-原始需求转设计",
+            "runingNo": 1,
+            "description": "原始需求转后端设计和前端设计",
+            "groupId": "com.bytefactory.annotation.platform",
+            "artifactId": "task_hall",
+            "version": "1.0.0-SNAPSHOT",
+            "components": [
+                {
+                    "groupId": "com.bytefactory.annotation.platform",
+                    "artifactId": "orm-component",
+                    "version": "1.0.0-SNAPSHOT"
+                },
+                {
+                    "groupId": "com.bytefactory.annotation.platform",
+                    "artifactId": "html-car",
+                    "version": "1.0.0-SNAPSHOT"
+                },
+                {
+                    "groupId": "com.bytefactory.annotation.platform",
+                    "artifactId": "permission_code",
+                    "version": "1.0.0-SNAPSHOT"
+                },
+                {
+                    "groupId": "com.bytefactory.annotation.platform",
+                    "artifactId": "getuserinfo",
+                    "version": "1.0.0"
+                }
+            ],
+            "technicalStack": {
+                "groupId": "com.bytebroad",
+                "artifactId": "prototype-requirement-process-archetype",
+                "version": "2.0.0-SNAPSHOT",
+                "language": "markdown"
+            },
+            "llmConfig": {
+                "name": "claude-biaozhu"
+            },
+            "input": "src/main/bytecoder/modules/main",
+            "delivery": [
+                {
+                    "sourcePattern": "/**/后端/**/*.md",
+                    "target": "src/main/bytecoder/modules/main",
+                    "downStream": [
+                        "2-生成MVC代码"
+                    ]
+                },
+                {
+                    "sourcePattern": "/**/前端/**/*.md",
+                    "target": "src/main/bytecoder/modules/main",
+                    "downStream": [
+                        "3-生成前端代码"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "2-生成MVC代码",
+            "runingNo": 2,
+            "description": "生成POM",
+            "groupId": "com.bytefactory.annotation.platform",
+            "artifactId": "task_hall",
+            "version": "1.0.0-SNAPSHOT",
+            "components": [
+                {
+                    "groupId": "com.bytefactory.annotation.platform",
+                    "artifactId": "orm-component",
+                    "version": "1.0.0-SNAPSHOT"
+                },
+                {
+                    "groupId": "com.bytefactory.annotation.platform",
+                    "artifactId": "getuserinfo",
+                    "version": "1.0.0"
+                }
+            ],
+            "technicalStack": {
+                "groupId": "com.bytebroad.tsar",
+                "artifactId": "generic-mvc-all-archetype",
+                "version": "2.0.0-SNAPSHOT",
+                "language": "java"
+            },
+            "llmConfig": {
+                "name": "claude-biaozhu"
+            },
+            "delivery": []
+        },
+        {
+            "name": "3-生成前端代码",
+            "runingNo": 3,
+            "description": "3-生成前端代码",
+            "groupId": "com.bytefactory.annotation.platform",
+            "artifactId": "task_hall",
+            "version": "1.0.0-SNAPSHOT",
+            "components": [
+                {
+                    "groupId": "com.bytefactory.annotation.platform",
+                    "artifactId": "html-car",
+                    "version": "1.0.0-SNAPSHOT"
+                },
+                {
+                    "groupId": "com.bytefactory.annotation.platform",
+                    "artifactId": "permission_code",
+                    "version": "1.0.0-SNAPSHOT"
+                }
+            ],
+            "technicalStack": {
+                "groupId": "org.bytefactory.601",
+                "artifactId": "html-to-vue",
+                "version": "1.0.0-SNAPSHOT",
+                "language": "markdown"
+            },
+            "llmConfig": {
+                "name": "claude-biaozhu"
+            },
+            "delivery": []
+        }
+    ]
+}
